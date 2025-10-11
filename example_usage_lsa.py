@@ -31,3 +31,6 @@ def main():
         for text, score in results:
             print(f"{score:.3f} — {text}")
         print()
+
+if __name__ == "__main__":
+    main()

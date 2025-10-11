@@ -61,7 +61,7 @@ def normalize_text(text):
     return text.strip()
 
 class LSAAnalyzer:
-    def __init__(self, n_topics=10):
+    def __init__(self, n_topics=15):
         self.vectorizer = StemmedTfidfVectorizer(stop_words=RUSSIAN_STOPWORDS)
         self.svd = TruncatedSVD(n_components=n_topics, random_state=42)
         self.pipeline = make_pipeline(self.svd, Normalizer(copy=False))
