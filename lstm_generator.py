@@ -65,9 +65,14 @@ class LSTMTextGenerator:
         print("Модель сохранена.")
 
     def load(self, path="model"):
-        self.model = tf.keras.models.load_model(os.path.join(path, "model.keras"))
-        with open(os.path.join(path, "tokenizer.pkl"), "rb") as f:
-            self.tokenizer, self.seq_length, self.vocab_size = pickle.load(f)
+        model_path = os.path.abspath(os.path.join(path, "model.keras"))
+        print(f"Загружаю модель из пути: {model_path}")
+        self.model = tf.keras.models.load_model(model_path)
+        tokenizer_path = os.path.abspath(os.path.join(path, "tokenizer.pkl"))
+        with open(tokenizer_path, "rb") as f:
+            loaded = pickle.load(f)
+            self.tokenizer = loaded[0] if isinstance(loaded, tuple) else loaded
+            
         print("Модель загружена.")
 
     def generate(self, seed_text, length=100):
