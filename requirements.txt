@@ -3,5 +3,6 @@ nltk
 numpy
 joblib
 gensim>=4.0.0
-tensorflow>=2.12.0
-keras>=2.3.0
+tensorflow==2.15.0
+keras==2.15.0
+pandas

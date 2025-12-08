@@ -23,11 +23,13 @@ MAEY_Lab2/3/4 LSA + embeddings + CNN + LSTM/
 1. Создать виртуальное окружение и активировать его:
 
 ```bash
-python -m venv venv
+#Если у вас версия python выше 11, требуется поставить версию 11 для корректной работы с tensorflow
+brew install python@3.11
+python3.11 -m venv venv311
 # Linux/macOS
-source venv/bin/activate
+source venv311/bin/activate
 # Windows
-venv\Scripts\activate
+venv311\Scripts\activate
 ```
 
 2. Установить зависимости:
